@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Héctor University - Sistema de Invitación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎓 Héctor University</h1>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Bienvenido a Héctor University</h2>
+            <p>Acceso exclusivo a contenido de calidad</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Section: Sin Invitación -->
+        <section id="noInvite" class="section active">
+            <div class="card">
+                <h2>Acceso Restringido</h2>
+                <p>Para acceder a nuestro contenido, necesitas un código de invitación válido.</p>
+                
+                <div class="form-group">
+                    <label for="inviteCode">Ingresa tu código de invitación:</label>
+                    <input 
+                        type="text" 
+                        id="inviteCode" 
+                        placeholder="Ej: INV-ABC123DEF"
+                        class="input-field"
+                    >
+                    <button onclick="validarCodigo()" class="btn btn-primary">Acceder</button>
+                </div>
+
+                <div id="mensaje" class="mensaje"></div>
+
+                <hr>
+                <p class="small-text">¿No tienes código? Contacta al administrador para solicitar una invitación.</p>
+            </div>
+        </section>
+
+        <!-- Section: Con Invitación -->
+        <section id="withInvite" class="section">
+            <div class="card welcome">
+                <h2>¡Bienvenido a Héctor University!</h2>
+                <p id="welcomeMessage"></p>
+                
+                <div class="welcome-content">
+                    <h3>Tu acceso incluye:</h3>
+                    <ul>
+                        <li>✅ Contenido exclusivo</li>
+                        <li>✅ Acceso a recursos premium</li>
+                        <li>✅ Certificados digitales</li>
+                        <li>✅ Comunidad de aprendizaje</li>
+                    </ul>
+                </div>
+
+                <button onclick="cerrarSesion()" class="btn btn-secondary">Cerrar Sesión</button>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="adminPanel" class="section">
+            <div class="card admin">
+                <h2>Panel de Administración</h2>
+                <p class="small-text">Solo para administradores</p>
+
+                <div class="form-group">
+                    <label for="adminPassword">Contraseña de Admin:</label>
+                    <input 
+                        type="password" 
+                        id="adminPassword" 
+                        class="input-field"
+                    >
+                    <button onclick="accederAdmin()" class="btn btn-primary">Ingresar</button>
+                </div>
+
+                <div id="adminContent" style="display:none;">
+                    <hr>
+                    <h3>Generar Nuevo Código de Invitación</h3>
+                    
+                    <div class="form-group">
+                        <label for="emailInvite">Email del invitado:</label>
+                        <input 
+                            type="email" 
+                            id="emailInvite" 
+                            placeholder="usuario@example.com"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombreInvite">Nombre:</label>
+                        <input 
+                            type="text" 
+                            id="nombreInvite" 
+                            placeholder="Juan Pérez"
+                            class="input-field"
+                        >
+                    </div>
+
+                    <button onclick="generarCodigo()" class="btn btn-success">Generar Código</button>
+
+                    <div id="codigoGenerado" class="mensaje" style="margin-top: 20px;"></div>
+
+                    <hr>
+                    <h3>Códigos Generados</h3>
+                    <div id="listaCodigos" class="codigos-list"></div>
+
+                    <button onclick="salirAdmin()" class="btn btn-secondary">Salir</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Héctor University. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
